@@ -2,39 +2,76 @@
 <html>
 <head>
 <meta charset="utf-8">
+
 <style>
-html,body{
+body{
 margin:0;
 background:black;
 color:white;
-height:100%;
+font-family:Arial, Helvetica, sans-serif;
 display:flex;
+flex-direction:column;
 align-items:center;
 justify-content:center;
-font-family:Arial,Helvetica,sans-serif;
+height:100vh;
+text-align:center;
+}
+
+#logo{
+max-width:30vw;
+margin-bottom:3vh;
 }
 
 #clock{
-font-size:20vw;
-letter-spacing:0.05em;
+font-size:18vw;
+line-height:1;
+}
+
+#date{
+font-size:4vw;
+margin-top:2vh;
+letter-spacing:0.1em;
 }
 </style>
+
 </head>
+
 <body>
 
+<img id="logo" src="logo.png">
+
 <div id="clock"></div>
+<div id="date"></div>
 
 <script>
-function updateClock(){
-const d=new Date();
-const h=String(d.getHours()).padStart(2,'0');
-const m=String(d.getMinutes()).padStart(2,'0');
-const s=String(d.getSeconds()).padStart(2,'0');
-document.getElementById("clock").textContent=`${h}:${m}:${s}`;
+
+function update(){
+
+const now = new Date();
+
+const h = String(now.getHours()).padStart(2,'0');
+const m = String(now.getMinutes()).padStart(2,'0');
+const s = String(now.getSeconds()).padStart(2,'0');
+
+document.getElementById("clock").textContent =
+h + ":" + m + ":" + s;
+
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+const day = days[now.getDay()];
+const date = now.getDate();
+const month = months[now.getMonth()];
+const year = now.getFullYear();
+
+document.getElementById("date").textContent =
+day + " " + date + " " + month + " " + year;
+
 }
 
-setInterval(updateClock,1000);
-updateClock();
+update();
+setInterval(update,1000);
+
 </script>
 
 </body>
