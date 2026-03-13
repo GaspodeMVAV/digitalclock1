@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html,body{
+margin:0;
+background:black;
+color:white;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+#clock{
+font-size:20vw;
+letter-spacing:0.05em;
+}
+</style>
+</head>
+<body>
+
+<div id="clock"></div>
+
+<script>
+function updateClock(){
+const d=new Date();
+const h=String(d.getHours()).padStart(2,'0');
+const m=String(d.getMinutes()).padStart(2,'0');
+const s=String(d.getSeconds()).padStart(2,'0');
+document.getElementById("clock").textContent=`${h}:${m}:${s}`;
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
