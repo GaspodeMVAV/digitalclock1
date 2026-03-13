@@ -15,6 +15,7 @@ align-items:center;
 justify-content:center;
 height:100vh;
 text-align:center;
+transition:transform 2s;
 }
 
 #logo{
@@ -45,9 +46,28 @@ letter-spacing:0.1em;
 
 <script>
 
+let offset = 0;
+
+// sync with internet time
+async function syncTime(){
+  try{
+    const res = await fetch("https://worldtimeapi.org/api/ip",{cache:"no-store"});
+    const data = await res.json();
+
+    const serverTime = new Date(data.datetime).getTime();
+    const localTime = Date.now();
+
+    offset = serverTime - localTime;
+
+  }catch(e){
+    console.log("Time sync failed — using local device clock");
+  }
+}
+
+// update clock display
 function update(){
 
-const now = new Date();
+const now = new Date(Date.now() + offset);
 
 const h = String(now.getHours()).padStart(2,'0');
 const m = String(now.getMinutes()).padStart(2,'0');
@@ -69,8 +89,24 @@ day + " " + date + " " + month + " " + year;
 
 }
 
+// burn-in protection (moves clock slightly)
+function antiBurnIn(){
+
+const x = (Math.random()*20)-10;
+const y = (Math.random()*20)-10;
+
+document.body.style.transform =
+"translate(" + x + "px," + y + "px)";
+
+}
+
+syncTime();
+setInterval(syncTime,600000);   // resync every 10 minutes
+
 update();
 setInterval(update,1000);
+
+setInterval(antiBurnIn,300000); // move every 5 minutes
 
 </script>
 
